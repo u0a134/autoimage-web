@@ -1,0 +1,66 @@
+/* Rockford Fosgate certification: strip, feature block and footer seal */
+
+/* 1. Strip: dark slanted band, reversed (light) mark so it reads on the dark gradient */
+.rf-strip {
+  background: linear-gradient(100deg, var(--black), var(--violet));
+  clip-path: polygon(0 0, 100% 12%, 100% 100%, 0 88%);
+  padding: 3.5rem 1.5rem;
+  margin: -1.5rem 0;
+  position: relative;
+  z-index: 2;
+}
+.rf-strip__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  color: #fff;
+}
+.rf-strip__logo { height: 44px; width: auto; flex: none; }
+.rf-strip__text { margin: 0; }
+.rf-strip__text strong {
+  display: block;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 1.3rem;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+/* 2. Feature: white section (keeps the white / blue alternation), logo on the left, subwoofer on the right */
+.rf-section {
+  background: #fff;
+  color: var(--ink);
+  padding: 130px 0 120px;
+  --bg: #eef2fb;
+  --deco: polygon(0 0, 46% 0, 16% 100%, 0 100%);
+}
+.rf-feature {
+  position: relative;
+  z-index: 1;
+  width: min(1100px, 100% - 2 * var(--gutter));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 3rem;
+  align-items: center;
+}
+.rf-feature__logo { height: 56px; width: auto; margin-bottom: 1.5rem; }
+.rf-feature__text h2 { margin-bottom: 1.25rem; }
+.rf-feature__text .lede { margin: 0 0 1.75rem; color: #4a5578; }
+.rf-feature__media { aspect-ratio: 1 / 1; }
+.rf-feature__media .frame { height: 100%; }
+.rf-feature__media img { object-position: 50% 45%; }
+
+/* 3. Seal in the footer */
+.rf-seal { height: 40px; width: auto; opacity: .95; }
+
+@media (max-width: 768px) {
+  .rf-strip__inner { flex-direction: column; text-align: center; gap: 1rem; }
+  .rf-section { padding: 110px 0 100px; }
+  .rf-feature { grid-template-columns: 1fr; }
+  .rf-feature__media { max-width: 420px; margin: 0 auto; width: 100%; }
+}

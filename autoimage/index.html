@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto Image | Window tint, vinyl wrap, audio and detailing in Pittsburgh</title>
+<meta name="description" content="Auto customization and detailing at 1301 Banksville Rd, Pittsburgh. Window tint, vinyl wrap, car audio, remote start and more.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="certified.css">
+
+</head>
+
+
+<body>
+<header class="navbar" id="navbar">
+  <a href="#top" class="nav-logo"><img src="assets/logo.png" alt="Auto Image"><span>AUTO IMAGE</span></a>
+  <nav class="nav-links" id="navLinks">
+    <a href="#services">Services</a>
+    <a href="#work">Our Work</a>
+    <a href="#about-us">About Us</a>
+    <a href="#contact">Contact</a>
+    <a class="btn nav-cta-m" href="#contact">Get a quote</a>
+  </nav>
+  <a class="btn nav-cta" href="#contact">Get a quote</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+
+<main id="top">
+  <section class="hero light">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag">Pittsburgh · Auto customization</span>
+        <h1>Pick your shade.<br><em>We'll make it fit.</em></h1>
+        <p class="lede">Window tint, vinyl wrap, audio and detailing at 1301 Banksville Rd, Pittsburgh.</p>
+        <p><a class="btn" href="#contact">Get a quote</a> <a class="btn ghost" href="#work">See our work</a></p>
+      </div>
+      <div class="tint" aria-label="Window tint preview">
+        <div class="glow"><div class="frame" style="--p:polygon(12% 0,100% 0,100% 78%,88% 100%,0 100%,0 22%)">
+          <div class="window"><img src="assets/images/hero/tint_hero.jpg" alt="Car window at the Auto Image shop"><div class="film" id="film"></div></div>
+        </div></div>
+        <div class="tint-ctl">
+          <label for="vlt">Visible light through the glass: <output id="vltOut">35%</output></label>
+          <input id="vlt" type="range" min="5" max="70" step="5" value="35">
+          <p class="note">Lower percentage means darker film. Check Pennsylvania tint limits before choosing a shade.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rf-strip">
+    <div class="rf-strip__inner reveal">
+      <img src="assets/rf-mark-light.png" alt="Rockford Fosgate" class="rf-strip__logo">
+      <p class="rf-strip__text">
+        <strong>Certified Rockford Fosgate installer</strong>
+        Premium car audio, installed the right way.
+      </p>
+    </div>
+  </div>
+
+  <section class="rf-section" aria-labelledby="rf-title">
+    <div class="rf-feature">
+      <div class="rf-feature__text reveal">
+        <img src="assets/RF-Logo.webp" alt="Rockford Fosgate" class="rf-feature__logo">
+        <h2 id="rf-title">Sound that's certified</h2>
+        <p class="lede">Our team is certified by Rockford Fosgate, so your system is designed, installed and tuned to the brand's standards.</p>
+        <a href="#contact" class="btn">Get a quote</a>
+      </div>
+      <div class="glow rf-feature__media reveal">
+        <div class="frame" style="--p:polygon(12% 0,100% 0,88% 100%,0 100%)">
+          <img src="assets/images/gallery/car_audio/subwoofer.png" alt="Rockford Fosgate subwoofer installed at Auto Image" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band b1"><div class="wrap"><div class="band-in">
+    <div><b>Contact us</b><span>1301 Banksville Rd, Pittsburgh, PA</span></div>
+    <a class="btn" href="#contact">Get a quote</a></div></div></div>
+
+  <section id="services" class="blue">
+    <div class="wrap">
+      <div class="head"><span class="tag">01 / Services</span><h2>What we do</h2></div>
+      <div class="svc-wrap">
+        <div class="glow svc-img"><div class="frame" style="--p:polygon(0 0,100% 0,100% 88%,70% 100%,0 100%)"><img src="assets/autoimage_1.png" alt="Inside the Auto Image showroom"></div></div>
+        <ul class="services" id="services-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="band b2"><div class="wrap"><div class="band-in">
+    <div><b>MECP-certified technicians</b><span>Lifetime labor warranty</span></div>
+    <a class="btn" href="#contact">Talk to us</a></div></div></div>
+
+  <section id="about-us" class="light">
+    <div class="wrap about-grid">
+      <div class="about-img glow"><div class="frame" style="--p:polygon(0 0,100% 9%,100% 100%,0 91%)"><img src="assets/autoimage_2.jpeg" alt="Auto Image storefront with a customized RAM TRX" loading="lazy"></div></div>
+      <div>
+        <div class="head"><span class="tag">02 / About us</span><h2>Built around your car</h2></div>
+        <p class="lede">Auto Image is an auto customization and detailing shop at 1301 Banksville Rd in Pittsburgh. Window tint, vinyl wrap, car audio, remote start and more, all in one place.</p>
+        <div class="trust" id="trust"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="blue">
+    <div class="wrap">
+      <div class="head"><span class="tag">03 / Gallery</span><h2>Recent work</h2></div>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+
+  <div class="band b3"><div class="wrap"><div class="band-in">
+    <div><b>Follow our builds</b><span id="social">@autoimage.pa</span></div>
+    <a class="btn ghost" href="#contact">Contact us</a></div></div></div>
+
+  <section id="contact" class="light">
+    <div class="wrap">
+      <div class="head"><span class="tag">04 / Contact</span><h2>Tell us about your car</h2></div>
+      <div class="contact-grid">
+        <div class="glow"><div class="frame" style="--p:polygon(0 0,calc(100% - 40px) 0,100% 40px,100% 100%,40px 100%,0 calc(100% - 40px))">
+          <form id="form" novalidate>
+            <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <label>Name<input name="name" autocomplete="name" required></label>
+            <label>Email<input name="email" type="email" autocomplete="email"></label>
+            <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+            <label>Service<select name="service" id="service"><option value="">Not sure yet</option></select></label>
+            <label>Vehicle and request<textarea name="message" rows="5" required placeholder="Year, make, model and what you want done"></textarea></label>
+            <button class="btn" type="submit">Send request</button>
+            <p id="status" role="status"></p>
+          </form>
+        </div></div>
+        <div class="info" id="info"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <img src="assets/logo.png" alt="Auto Image">
+    <img src="assets/rf-mark-light.png" alt="Certified Rockford Fosgate installer" class="rf-seal">
+    <span id="foot">Auto Image, Pittsburgh, PA</span>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
