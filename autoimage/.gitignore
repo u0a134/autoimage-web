@@ -1,0 +1,4 @@
+__pycache__/
+.venv/
+backend/data/messages.jsonl
+.DS_Store

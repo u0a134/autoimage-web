@@ -1,0 +1,14 @@
+{
+  "name": "Auto Image",
+  "address": "1301 Banksville Rd, Pittsburgh, PA",
+  "phone": "",
+  "email": "",
+  "hours": [],
+  "instagram": "https://www.instagram.com/autoimage.pa",
+  "facebook": "https://www.facebook.com/autoimagepitt",
+  "highlights": [
+    { "title": "MECP certified", "text": "Our technicians hold MECP certification." },
+    { "title": "Lifetime labor warranty", "text": "Our labor is backed by a lifetime warranty." },
+    { "title": "Every upgrade, one shop", "text": "Tint, wrap, audio, wheels and more in Pittsburgh." }
+  ]
+}

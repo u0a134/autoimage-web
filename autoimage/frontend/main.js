@@ -40,6 +40,16 @@ const DEFAULTS = {
   gallery: [],
 };
 
+// Each service links to its detail page (several services share one page). Matches by keyword so API names can differ.
+const PAGE_RULES = [
+  [/tint/, "tint-wrap.html#tint"], [/wrap|vinyl/, "tint-wrap.html#wrap"],
+  [/remote/, "remote-start-security.html#remote-start"], [/security|alarm/, "remote-start-security.html#security"],
+  [/oem|integration/, "car-audio.html#oem"], [/audio|sound|stereo|speaker/, "car-audio.html#audio"],
+  [/wheel|tire|rim/, "wheels-tires.html"], [/detail/, "detailing.html"],
+  [/camera/, "cameras-lighting.html#cameras"], [/light/, "cameras-lighting.html#lighting"],
+];
+const pageFor = (name) => { const n = String(name).toLowerCase(); const r = PAGE_RULES.find(([re]) => re.test(n)); return r && r[1]; };
+
 // Tint preview: lower visible light % = darker film
 const vlt = $("#vlt"), film = $("#film"), out = $("#vltOut");
 function setTint() { film.style.opacity = ((100 - vlt.value) / 100) * 0.95; out.textContent = vlt.value + "%"; }
@@ -81,8 +91,10 @@ async function init() {
   const { biz, services, gallery } = await load();
   const hl = biz.highlights || DEFAULTS.biz.highlights;
 
-  $("#services-list").innerHTML = services.map((s, i) =>
-    `<li><span class="num">${String(i + 1).padStart(2, "0")}</span><h3>${esc(s.name)}</h3><p>${esc(s.text)}</p></li>`).join("");
+  $("#services-list").innerHTML = services.map((s, i) => {
+    const href = pageFor(s.name);
+    return `<li><span class="num">${String(i + 1).padStart(2, "0")}</span><h3>${href ? `<a href="${href}">${esc(s.name)}</a>` : esc(s.name)}</h3><p>${esc(s.text)}</p>${href ? `<a class="btn more-btn" href="${href}">View details</a>` : ""}</li>`;
+  }).join("");
   $("#service").insertAdjacentHTML("beforeend", services.map((s) => `<option>${esc(s.name)}</option>`).join(""));
   $("#trust").innerHTML = hl.map((h) => `<div><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p></div>`).join("");
 
