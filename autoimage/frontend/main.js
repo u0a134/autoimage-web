@@ -1,5 +1,4 @@
 const $ = (s) => document.querySelector(s);
-const get = (u) => fetch(u).then((r) => r.json());
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 // ---- Real work photos (assets/images/gallery). Order matches the bento layout in styles.css ----
@@ -19,7 +18,7 @@ const SHAPES = [
   "polygon(0 0,100% 0,100% 85%,60% 100%,0 100%)", "polygon(5% 0,95% 0,100% 50%,95% 100%,5% 100%,0 50%)",
 ];
 
-// ---- Fallback content, used when the /api/* backend is not available (e.g. opening index.html directly) ----
+// ---- Site content (static site: edit phone, email, hours and services here) ----
 const DEFAULTS = {
   biz: {
     name: "Auto Image", address: "1301 Banksville Rd, Pittsburgh, PA", phone: "", email: "", hours: [],
@@ -80,12 +79,7 @@ function reveal(els) {
 }
 reveal([...document.querySelectorAll(".reveal")]);
 
-async function load() {
-  try {
-    const [biz, services, gallery] = await Promise.all([get("/api/business"), get("/api/services"), get("/api/gallery")]);
-    return { biz, services, gallery };
-  } catch { return DEFAULTS; }
-}
+async function load() { return DEFAULTS; }
 
 async function init() {
   const { biz, services, gallery } = await load();
@@ -117,15 +111,27 @@ async function init() {
   reveal([...document.querySelectorAll(".head, .svc-img, .services li, .about-img, .trust div, .gallery figure, .band-in, .contact-grid > *")]);
 }
 
+// Contact form: validated here, then sent to Netlify Forms (form name "contacto", see index.html)
 $("#form").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const st = $("#status");
+  const st = $("#status"), f = e.target;
+  const v = (n) => f.elements[n].value.trim();
+  const errors = [];
+  if (v("name").length < 2) errors.push("Please enter your name.");
+  if (v("email") && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email"))) errors.push("Enter a valid email.");
+  if (!v("email") && !v("phone")) errors.push("Add an email or phone so we can reply.");
+  if (v("message").length < 5) errors.push("Tell us your vehicle and what you want done.");
+  if (errors.length) { st.className = "err"; st.textContent = errors.join(" "); return; }
+
   st.className = ""; st.textContent = "Sending…";
   try {
-    const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.fromEntries(new FormData(e.target))) });
-    const j = await res.json();
-    if (j.ok) { st.textContent = "Request sent. We’ll get back to you soon."; e.target.reset(); }
-    else { st.className = "err"; st.textContent = Object.values(j.errors).join(" "); }
+    const res = await fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(new FormData(f)).toString(),
+    });
+    if (!res.ok) throw new Error(res.status);
+    st.textContent = "Request sent. We’ll get back to you soon."; f.reset();
   } catch { st.className = "err"; st.textContent = "Couldn’t send. Check your connection and try again."; }
 });
 init();

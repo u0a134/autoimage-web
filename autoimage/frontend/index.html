@@ -120,7 +120,8 @@
       <div class="head"><span class="tag">04 / Contact</span><h2>Tell us about your car</h2></div>
       <div class="contact-grid">
         <div class="glow"><div class="frame" style="--p:polygon(0 0,calc(100% - 40px) 0,100% 40px,100% 100%,40px 100%,0 calc(100% - 40px))">
-          <form id="form" novalidate>
+          <form id="form" name="contacto" method="POST" data-netlify="true" netlify-honeypot="website" novalidate>
+            <input type="hidden" name="form-name" value="contacto">
             <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
             <label>Name<input name="name" autocomplete="name" required></label>
             <label>Email<input name="email" type="email" autocomplete="email"></label>

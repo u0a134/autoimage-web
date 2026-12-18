@@ -1,35 +1,33 @@
-# Auto Image website
+# Auto Image website (static, deployed on Netlify)
 
 ```
 autoimage/
-  backend/    Flask server + data
-    app.py            serves the frontend and the /api/* routes
-    data/             business.json (phone, email, hours...) and services.json
-    requirements.txt
-  frontend/   Everything the browser loads
+  frontend/     The whole site (this is what Netlify publishes)
     index.html, tint-wrap.html, car-audio.html, ...  (pages)
     styles.css, certified.css, service.css            (styles)
     main.js, service.js                               (scripts)
     assets/                                           (logo, fonts, photos)
+  backend/      Old Flask version, kept only for reference (not deployed)
+  netlify.toml  Tells Netlify to publish the frontend/ folder
 ```
 
-## Run it
+## Preview locally
+
+Open `frontend/index.html` in the browser, or from the project root:
 
 ```
-cd backend
-python -m venv .venv
-.venv\Scripts\activate        # Windows  (macOS/Linux: source .venv/bin/activate)
-pip install -r requirements.txt
-python app.py
+python -m http.server 8000 --directory frontend
 ```
 
-Open http://127.0.0.1:5000
+The contact form only sends once the site is on Netlify.
+
+## Deploy
+
+Push to GitHub, then in Netlify: Add new site > Import an existing project.
+Build command: empty. Publish directory: `frontend` (already set in netlify.toml).
 
 ## Where to edit things
 
-- Phone, email and opening hours: `backend/data/business.json`
-- Service names and short descriptions on the home page: `backend/data/services.json`
-- Contact form messages are saved to `backend/data/messages.jsonl`
+- Phone, email, hours, services and highlights: the `DEFAULTS` object in `frontend/main.js`
+- Contact form messages: Netlify dashboard > Forms > "contacto"
 - Page content and design: files in `frontend/`
-
-You can also open `frontend/index.html` directly without the server. The page then uses built-in fallback content, and the contact form will not send.
