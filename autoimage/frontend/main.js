@@ -1,7 +1,6 @@
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-// ---- Real work photos (assets/images/gallery). Order matches the bento layout in styles.css ----
 const G = "assets/images/gallery/";
 const GALLERY = [
   { src: G + "car_audio/car_audio_1.png",   cap: "Custom audio build", pos: "50% 55%" },
@@ -11,14 +10,12 @@ const GALLERY = [
   { src: G + "rims/rims_2.jpeg",            cap: "Chrome wheels",      pos: "50% 62%" },
   { src: G + "car_audio/subwoofer_3.jpeg",  cap: "Subwoofers",         pos: "50% 38%" },
 ];
-// A different angular shape for every gallery tile
 const SHAPES = [
   "polygon(0 0,92% 0,100% 12%,100% 100%,8% 100%,0 88%)", "polygon(0 0,100% 0,100% 100%,18% 100%,0 70%)",
   "polygon(12% 0,100% 0,88% 100%,0 100%)", "polygon(0 0,100% 0,100% 88%,0 100%)",
   "polygon(0 0,100% 0,100% 85%,60% 100%,0 100%)", "polygon(5% 0,95% 0,100% 50%,95% 100%,5% 100%,0 50%)",
 ];
 
-// ---- Site content (static site: edit phone, email, hours and services here) ----
 const DEFAULTS = {
   biz: {
     name: "Auto Image", address: "1301 Banksville Rd, Pittsburgh, PA", phone: "", email: "", hours: [],
@@ -39,7 +36,6 @@ const DEFAULTS = {
   gallery: [],
 };
 
-// Each service links to its detail page (several services share one page). Matches by keyword so API names can differ.
 const PAGE_RULES = [
   [/tint/, "tint-wrap.html#tint"], [/wrap|vinyl/, "tint-wrap.html#wrap"],
   [/remote/, "remote-start-security.html#remote-start"], [/security|alarm/, "remote-start-security.html#security"],
@@ -49,13 +45,11 @@ const PAGE_RULES = [
 ];
 const pageFor = (name) => { const n = String(name).toLowerCase(); const r = PAGE_RULES.find(([re]) => re.test(n)); return r && r[1]; };
 
-// Tint preview: lower visible light % = darker film
 const vlt = $("#vlt"), film = $("#film"), out = $("#vltOut");
 function setTint() { film.style.opacity = ((100 - vlt.value) / 100) * 0.95; out.textContent = vlt.value + "%"; }
 vlt.addEventListener("input", setTint);
 setTint();
 
-// Navbar: solid on scroll + mobile menu
 const nav = $("#navbar"), toggle = $("#navToggle"), links = $("#navLinks");
 const onScroll = () => nav.classList.toggle("is-solid", scrollY > 30);
 addEventListener("scroll", onScroll, { passive: true }); onScroll();
@@ -65,7 +59,6 @@ toggle.addEventListener("click", () => {
 });
 links.addEventListener("click", (e) => { if (e.target.closest("a")) { links.classList.remove("open"); toggle.setAttribute("aria-expanded", false); } });
 
-// Scroll reveal: fade/rise elements in as they enter the viewport
 const io = "IntersectionObserver" in window
   ? new IntersectionObserver((entries) => entries.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
@@ -101,7 +94,6 @@ async function init() {
   if (biz.phone) info.push(`<p><a href="tel:${esc(biz.phone)}">${esc(biz.phone)}</a></p>`);
   if (biz.email) info.push(`<p><a href="mailto:${esc(biz.email)}">${esc(biz.email)}</a></p>`);
   if ((biz.hours || []).length) info.push(`<p>${biz.hours.map(esc).join("<br>")}</p>`);
-  // Address card + embedded map; together they match the height of the form
   const mapSrc = "https://www.google.com/maps?q=" + encodeURIComponent(biz.address) + "&output=embed";
   $("#info").innerHTML = `<div class="info-card">${info.join("")}</div>`
     + `<div class="glow info-map"><div class="frame" style="--p:polygon(0 0,100% 0,100% calc(100% - 40px),calc(100% - 40px) 100%,0 100%)">`
@@ -111,7 +103,6 @@ async function init() {
   reveal([...document.querySelectorAll(".head, .svc-img, .services li, .about-img, .trust div, .gallery figure, .band-in, .contact-grid > *")]);
 }
 
-// Contact form: validated here, then sent to Netlify Forms (form name "contacto", see index.html)
 $("#form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const st = $("#status"), f = e.target;

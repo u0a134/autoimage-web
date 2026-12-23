@@ -1,6 +1,3 @@
-/* Rockford Fosgate certification: strip, feature block and footer seal */
-
-/* 1. Strip: dark slanted band, reversed (light) mark so it reads on the dark gradient */
 .rf-strip {
   background: linear-gradient(100deg, var(--black), var(--violet));
   clip-path: polygon(0 0, 100% 12%, 100% 100%, 0 88%);
@@ -30,12 +27,11 @@
   color: var(--green);
 }
 
-/* 2. Feature: white section (keeps the white / blue alternation), logo on the left, subwoofer on the right */
 .rf-section {
-  background: #fff;
+  background: var(--surface);
   color: var(--ink);
   padding: 130px 0 120px;
-  --bg: #eef2fb;
+  --bg: #0f1a13;
   --deco: polygon(0 0, 46% 0, 16% 100%, 0 100%);
 }
 .rf-feature {
@@ -48,14 +44,13 @@
   gap: 3rem;
   align-items: center;
 }
-.rf-feature__logo { height: 56px; width: auto; margin-bottom: 1.5rem; }
+.rf-feature__logo { height: 56px; width: auto; margin-bottom: 1.5rem; filter: brightness(0) invert(1); }
 .rf-feature__text h2 { margin-bottom: 1.25rem; }
-.rf-feature__text .lede { margin: 0 0 1.75rem; color: #4a5578; }
+.rf-feature__text .lede { margin: 0 0 1.75rem; color: var(--mute); }
 .rf-feature__media { aspect-ratio: 1 / 1; }
 .rf-feature__media .frame { height: 100%; }
 .rf-feature__media img { object-position: 50% 45%; }
 
-/* 3. Seal in the footer */
 .rf-seal { height: 40px; width: auto; opacity: .95; }
 
 @media (max-width: 768px) {

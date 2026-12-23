@@ -1,33 +1,26 @@
-/* Service pages + links from the home services grid. Uses the tokens from styles.css */
-
-/* Home: service cards link to their page */
 .services li a{color:inherit;text-decoration:none}
 .services li a::after{content:"";position:absolute;inset:0}
 .services .more-btn{position:relative;z-index:1;margin-top:16px;padding:10px 24px;font-size:.78rem}
 
-/* Page-level */
 .svc-page .wrap>p{max-width:70ch}
 .svc-page .wrap h3{margin:38px 0 14px}
-.svc-page .light h3{color:var(--blue)}
+.svc-page .light h3{color:var(--text)}
 .svc-page .blue h3{color:var(--green)}
 .svc-page .head h2{color:inherit}
 .svc-page .lede{max-width:52ch}
 .svc-page .hero .frame img{aspect-ratio:3/2}
 
-/* Bullets */
 .service-list{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:10px;max-width:70ch}
 .service-list li{position:relative;padding-left:30px}
 .service-list li::before{content:"";position:absolute;left:0;top:.62em;width:16px;height:8px;background:var(--green);clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%)}
 .light .service-list li::before{background:var(--green-t)}
 
-/* Option cards */
 .service-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .service-options article{padding:24px 24px 26px;background:linear-gradient(135deg,var(--navy),var(--violet-d));color:var(--text);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
 .service-options article:nth-child(even){clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px)}
 .service-options h4{margin:0 0 8px;font:500 1.15rem/1.1 var(--display);text-transform:uppercase;color:var(--green)}
 .service-options p{margin:0;color:var(--mute)}
 
-/* Overview cards (jump links) */
 .service-overview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .service-card{position:relative;display:block;padding:26px 26px 30px;background:linear-gradient(135deg,var(--navy-d),var(--violet-d));color:var(--text);text-decoration:none;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px));transition:transform .25s var(--ease)}
 .service-card:hover{transform:translateY(-4px)}
@@ -35,32 +28,26 @@
 .service-card p{margin:0;color:var(--mute)}
 .service-card::after{content:"\2192";position:absolute;right:26px;bottom:20px;color:var(--green);font-size:1.4rem}
 
-/* Table */
 .table-scroll{overflow-x:auto;margin-bottom:8px}
 .service-table{width:100%;border-collapse:collapse;background:var(--navy-d);color:var(--text);min-width:560px}
 .service-table th{background:var(--violet);color:var(--green);text-align:left;font:600 .8rem var(--body);letter-spacing:.14em;text-transform:uppercase}
-.service-table th,.service-table td{padding:14px 18px;border-bottom:1px solid #2a3a73}
+.service-table th,.service-table td{padding:14px 18px;border-bottom:1px solid var(--line)}
 
-/* Note callout */
 .svc-page .wrap>p.service-note{max-width:none;margin:30px 0 0;padding:18px 30px 18px 40px;background:linear-gradient(var(--green),var(--green)) left/6px 100% no-repeat,linear-gradient(100deg,var(--navy),var(--violet));color:var(--text);font-size:.95rem;clip-path:polygon(18px 0,100% 0,calc(100% - 18px) 100%,0 100%)}
 
-/* Steps */
 .service-steps ol{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .service-steps li{counter-increment:s;position:relative;padding:64px 24px 26px;background:linear-gradient(135deg,var(--navy),var(--violet-d));color:var(--text);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%)}
 .service-steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:24px;top:16px;font:500 2.2rem/1 var(--display);color:var(--green)}
 .service-steps strong{display:block;margin-bottom:4px;color:#fff;font:500 1.1rem/1.1 var(--display);text-transform:uppercase}
 
-/* Gallery */
 .svc-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
 .svc-gallery .frame{aspect-ratio:4/3}
 .svc-page .svc-soon{margin:22px 0 0}
 
-/* Image beside text (car audio) */
 .svc-split{display:grid;grid-template-columns:1.25fr .75fr;gap:44px;align-items:start}
 .svc-photo{aspect-ratio:4/5;position:sticky;top:calc(var(--nav-h) + 24px)}
 .svc-photo .frame{height:100%}
 
-/* FAQ */
 .service-faq details{margin-bottom:12px;background:var(--navy-d);color:var(--text);clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%)}
 .service-faq summary{position:relative;padding:18px 60px 18px 24px;cursor:pointer;list-style:none;font-weight:600}
 .service-faq summary::-webkit-details-marker{display:none}
@@ -68,11 +55,9 @@
 .service-faq details[open] summary::after{content:"\2013"}
 .service-faq details p{margin:0;padding:0 24px 20px;color:var(--mute)}
 
-/* Related links */
 .related-links{display:flex;flex-wrap:wrap;gap:12px}
 .related-links .btn.ghost{margin-left:0}
 
-/* Footer links */
 .foot a{color:var(--green);text-decoration:none;border-bottom:1px solid var(--green)}
 
 @media(max-width:900px){

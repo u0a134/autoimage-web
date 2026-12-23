@@ -1,4 +1,3 @@
-// Service pages: navbar (solid on scroll, mobile menu) and scroll reveal. Mirrors main.js without the homepage-only parts.
 const $ = (s) => document.querySelector(s);
 const nav = $("#navbar"), toggle = $("#navToggle"), links = $("#navLinks");
 
